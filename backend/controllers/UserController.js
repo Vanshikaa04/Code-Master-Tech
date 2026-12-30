@@ -93,7 +93,7 @@ const validateUser = async (req, res) => {
   }
 };
 const addUser = async (req, res) => {
-    const { email, password, phone, name ,role, age, city,course,type} = req.body;
+    const { email, password, phone, name, age, city, course, type } = req.body;
 
   try {
 
@@ -106,7 +106,8 @@ const addUser = async (req, res) => {
       email,
       password: hashedPassword,
       phone,
-      role, age, city, course,type
+      role: 0, // always register public users as students
+      age, city, course, type
     });
 
     const user = await newUser.save();
@@ -148,6 +149,9 @@ const adminLogin = async (req, res) => {
     const isMatch = await bcrypt.compare(password, user.password);
 
     if (isMatch) {
+      if (user.role !== 1) {
+        return res.json({ success: false, message: "Unauthorized! Admin access required." });
+      }
       const token = createToken(user._id);
       res.json({
         success: true,

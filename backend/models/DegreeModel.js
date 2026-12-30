@@ -26,5 +26,5 @@ const degreeSchema = new mongoose.Schema({
   }
 );
 
-const degreeModel =mongoose.model.degree || mongoose.model("Degree", degreeSchema);
+const degreeModel = mongoose.models.Degree || mongoose.model("Degree", degreeSchema);
 export default degreeModel

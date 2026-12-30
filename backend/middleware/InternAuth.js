@@ -6,7 +6,7 @@ const internAuth = (req,res,next)=>{
     const {token} = req.headers;
     if (!token) {
         return res.json(
-            { success:"false",
+            { success: false,
                 message: "Unauthorized! No token found." 
             }
         );
@@ -18,7 +18,7 @@ const internAuth = (req,res,next)=>{
     } catch (error) {
         console.log(error);
         res.json(
-            { success:"false",
+            { success: false,
                 message: "Unauthorized! No token found." 
             }
         );

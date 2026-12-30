@@ -45,7 +45,7 @@ const userSchema = new mongoose.Schema(
   },
   course:{
     type:[String],
-    require:true
+    required:true
   },
   enrolled_course:{
     type:[String],
@@ -64,5 +64,5 @@ const userSchema = new mongoose.Schema(
 
 
 
-const userModel =mongoose.model.user || mongoose.model("User", userSchema);
+const userModel = mongoose.models.User || mongoose.model("User", userSchema);
 export default userModel

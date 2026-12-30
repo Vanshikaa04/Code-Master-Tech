@@ -29,11 +29,15 @@ const updateStatus = async (req, res) => {
 
 const addParticipant = async (req, res) => {
   try {
-    let { phone, name, city, seminar } = req.body;
+    let { phone, name, city, seminar, year, enrollmentNumber, certificateUrl } = req.body;
 
-    // Normalize name and city to lowercase before saving/searching
+    // Normalize name, city, and enrollment number before saving/searching
     const normalizedName = name.trim().toLowerCase();
     const normalizedCity = city.trim().toLowerCase();
+    const normalizedEnrollment = enrollmentNumber
+      ? String(enrollmentNumber).trim().toUpperCase()
+      : undefined;
+    const parsedYear = year !== undefined && year !== "" ? Number(year) : undefined;
 
     // Check if participant already exists (case-insensitive for name & city)
     const exists = await certiModel.findOne({
@@ -52,6 +56,9 @@ const addParticipant = async (req, res) => {
             name: exists.name,
             seminar: exists.seminar,
             status: exists.status,
+            year: exists.year,
+            enrollmentNumber: exists.enrollmentNumber,
+            certificateUrl: exists.certificateUrl,
           },
         });
       }
@@ -64,6 +71,9 @@ const addParticipant = async (req, res) => {
             name: exists.name,
             seminar: exists.seminar,
             status: exists.status,
+            year: exists.year,
+            enrollmentNumber: exists.enrollmentNumber,
+            certificateUrl: exists.certificateUrl,
           },
         });
       }
@@ -76,6 +86,9 @@ const addParticipant = async (req, res) => {
       city: normalizedCity,  // save lowercase
       seminar,
       status: "pending",
+      ...(parsedYear && !Number.isNaN(parsedYear) ? { year: parsedYear } : {}),
+      ...(normalizedEnrollment ? { enrollmentNumber: normalizedEnrollment } : {}),
+      ...(certificateUrl ? { certificateUrl: String(certificateUrl).trim() } : {}),
     });
 
     const participant = await newParticipant.save();
@@ -89,11 +102,79 @@ const addParticipant = async (req, res) => {
         city: participant.city,
         seminar: participant.seminar,
         status: participant.status,
+        year: participant.year,
+        enrollmentNumber: participant.enrollmentNumber,
+        certificateUrl: participant.certificateUrl,
       },
     });
   } catch (error) {
     console.log(error);
     return res.json({ success: false, message: error.message });
+  }
+};
+
+// Public certificate verification by year and student enrollment number
+const verifyCertificate = async (req, res) => {
+  try {
+    const rawYear = req.method === "GET" ? req.query.year : req.body.year;
+    const rawEnrollment =
+      req.method === "GET"
+        ? req.query.enrollmentNumber
+        : req.body.enrollmentNumber;
+
+    const year = Number(rawYear);
+    const enrollmentNumber = rawEnrollment
+      ? String(rawEnrollment).trim().toUpperCase()
+      : "";
+
+    if (!rawYear || Number.isNaN(year) || !enrollmentNumber) {
+      return res.status(400).json({
+        success: false,
+        message: "Valid year and enrollment number are required",
+      });
+    }
+
+    const certificate = await certiModel.findOne({
+      year,
+      enrollmentNumber,
+    });
+
+    if (!certificate) {
+      return res.status(404).json({
+        success: false,
+        verified: false,
+        message: "No certificate found for this year and enrollment number",
+      });
+    }
+
+    if (certificate.status !== "accepted") {
+      return res.json({
+        success: false,
+        verified: false,
+        status: certificate.status,
+        message: "Certificate found, but it is still pending approval",
+      });
+    }
+
+    return res.json({
+      success: true,
+      verified: true,
+      message: "Certificate verified successfully",
+      certificate: {
+        _id: certificate._id,
+        name: certificate.name,
+        year: certificate.year,
+        enrollmentNumber: certificate.enrollmentNumber,
+        seminar: certificate.seminar,
+        city: certificate.city,
+        status: certificate.status,
+        certificateUrl: certificate.certificateUrl || "",
+        issuedAt: certificate.createdAt,
+      },
+    });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ success: false, message: "Server Error" });
   }
 };
 
@@ -122,4 +203,4 @@ const remove= async (req, res) => {
     }
 };
 
-export {allparticipants, addParticipant, updateStatus, remove}
+export {allparticipants, addParticipant, updateStatus, remove, verifyCertificate}

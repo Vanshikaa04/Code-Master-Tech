@@ -63,5 +63,5 @@ const internSchema = new mongoose.Schema(
 
 
 
-const internModel =mongoose.model.intern || mongoose.model("intern", internSchema);
+const internModel = mongoose.models.intern || mongoose.model("intern", internSchema);
 export default internModel

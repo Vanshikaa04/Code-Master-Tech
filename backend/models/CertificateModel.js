@@ -21,24 +21,40 @@ const certiSchema = new mongoose.Schema(
     default:"Idar"
     },
     
-    status:{
-      type:"String",
-      default:"pending",
+    status: {
+      type: String,
+      default: "pending",
     },
-   
-  seminar:{
-    type:[String],
-    require:true
-  },
 
+    seminar: {
+      type: [String],
+      required: true,
+    },
+
+    year: {
+      type: Number,
+    },
+
+    enrollmentNumber: {
+      type: String,
+      trim: true,
+      uppercase: true,
+    },
+
+    certificateUrl: {
+      type: String,
+      trim: true,
+      default: "",
+    },
   },
-  { 
-    timestamps: true, 
-    minimize:false 
+  {
+    timestamps: true,
+    minimize: false,
   }
 );
 
+certiSchema.index({ year: 1, enrollmentNumber: 1 });
 
-
-const certiModel =mongoose.model.certi || mongoose.model("Certificate", certiSchema);
-export default certiModel
+const certiModel =
+  mongoose.models.Certificate || mongoose.model("Certificate", certiSchema);
+export default certiModel;

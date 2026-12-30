@@ -37,6 +37,8 @@ import AddCollegeStudent from "./Admin/AddCollegeStudent";
 import BlogPage from "./User/BlogPage";
 import Certificate from "./User/Certificate";
 import CertificateRegister from "./User/CertificateRegister";
+import VerifyCertificate from "./User/VerifyCertificate";
+import NotFound from "./User/NotFound";
 import CertificateRequests from "./Admin/CertificateRequests";
 
 const AppContent = () => {
@@ -76,8 +78,10 @@ const AppContent = () => {
           <Route path="/blog" element={<BlogPage/>}/>
           <Route path ="/certificate" element={<Certificate/>}/>
           <Route path="/registercerti" element ={<CertificateRegister/>}/>
+          <Route path="/verify-certificate" element={<VerifyCertificate/>}/>
           <Route path="/company" element={<CompanyPage/>}/>
           <Route path='/course/:courseid' element={<CourseDetails/> }/>
+          <Route path="*" element={<NotFound />} />
          
 
 

@@ -38,7 +38,6 @@ const MainContextProvider = (props) => {
     user,
     setUser,
   };
-    console.log(user, token);
 
   return (
     <MainContext.Provider value={value}>{props.children}</MainContext.Provider>

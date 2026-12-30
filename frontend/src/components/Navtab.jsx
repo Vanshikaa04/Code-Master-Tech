@@ -66,13 +66,14 @@ const Navtab = () => {
 
   useEffect(() => {
     if (isHome) {
+      setScrolled(window.scrollY > 7);
       const handleScroll = () => setScrolled(window.scrollY > 7);
       window.addEventListener("scroll", handleScroll);
       return () => window.removeEventListener("scroll", handleScroll);
     } else {
       setScrolled(true);
     }
-  }, []);
+  }, [isHome]);
 
 
 
@@ -225,7 +226,7 @@ const Navtab = () => {
           {token ? (
             <Dropdown align="end">
               <Dropdown.Toggle style={{ ...dynamicStyle }}>
-                <User color={dynamicStyle} />
+                <User color={dynamicStyle.color} />
               </Dropdown.Toggle>
               <Dropdown.Menu>
                 <Dropdown.Item onClick={() => navigate("/profile")}>

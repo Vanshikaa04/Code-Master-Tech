@@ -59,6 +59,7 @@ const Footer = () => {
               <li onClick={() => navigate("/company")}>Company</li>
               <li onClick={() => navigate("/college")}>Internships</li>
               <li onClick={() => navigate("/blog")}>Blogs</li>
+              <li onClick={() => navigate("/verify-certificate")}>Verify Certificate</li>
             </ul>
           </Col>
 

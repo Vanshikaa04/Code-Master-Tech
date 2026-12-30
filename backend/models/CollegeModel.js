@@ -62,5 +62,5 @@ const collegeSchema = new mongoose.Schema(
 
 
 
-const collegeModel =mongoose.model.college || mongoose.model("College", collegeSchema);
+const collegeModel = mongoose.models.College || mongoose.model("College", collegeSchema);
 export default collegeModel

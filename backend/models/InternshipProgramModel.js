@@ -34,5 +34,5 @@ const internshipSchema = new mongoose.Schema({
 
 
 
-const internshipModel =mongoose.model.internship || mongoose.model("Internships_Programs", internshipSchema);
+const internshipModel = mongoose.models.Internships_Programs || mongoose.model("Internships_Programs", internshipSchema);
 export default internshipModel

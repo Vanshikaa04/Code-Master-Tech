@@ -1,12 +1,15 @@
 import express from "express"
-import {allparticipants, addParticipant, updateStatus, remove} from "../controllers/CertificateController.js"
+import adminAuth from "../middleware/AdminAuth.js"
+import {allparticipants, addParticipant, updateStatus, remove, verifyCertificate} from "../controllers/CertificateController.js"
 
 const certirouter = express.Router()
 
 certirouter.post("/register", addParticipant);
-certirouter.get("/allparticipants", allparticipants);
-certirouter.post("/accept", updateStatus);
-certirouter.post("/remove", remove);
+certirouter.get("/verify", verifyCertificate);
+certirouter.post("/verify", verifyCertificate);
+certirouter.get("/allparticipants", adminAuth, allparticipants);
+certirouter.post("/accept", adminAuth, updateStatus);
+certirouter.post("/remove", adminAuth, remove);
 // certirouter.post("/generate-certificate", generateCerti);
 
 export default certirouter

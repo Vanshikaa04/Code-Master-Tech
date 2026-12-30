@@ -56,11 +56,12 @@ const viewBatch= async (req,res) => {
     if (!batch) return res.json({success:false, message: 'Batch not found' });
 
     let dbcourse = batch.courses.map(c => c.toLowerCase());
-    if (dbcourse.includes(course.map(c => c.toLowerCase()))) {
+    const incomingCourses = Array.isArray(course) ? course : [course];
+    if (incomingCourses.some(c => dbcourse.includes(String(c).toLowerCase()))) {
       return res.json({ success:false, message: 'Course already exists in this batch' });
     }
 
-    batch.courses.push(...course);
+    batch.courses.push(...incomingCourses);
     await batch.save();
 
     res.json({ success:true,message: 'Course added', batch });

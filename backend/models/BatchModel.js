@@ -30,5 +30,5 @@ const batchSchema = new mongoose.Schema({
 
 
 
-const batchModel =mongoose.model.batch || mongoose.model("Batches", batchSchema);
+const batchModel = mongoose.models.Batches || mongoose.model("Batches", batchSchema);
 export default batchModel

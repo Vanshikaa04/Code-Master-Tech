@@ -8,7 +8,7 @@ const adminAuth = async(req,res,next)=>{
     const {token} = req.headers;
     if (!token) {
         return res.json(
-            { success:"false",
+            { success: false,
                 message: "Unauthorized! No token found." 
             }
         );
@@ -16,11 +16,11 @@ const adminAuth = async(req,res,next)=>{
     const decoded = jwt.verify(token, process.env.Jwt_secret);
      const user = await userModel.findById(decoded.id);
 
-    if(user.role!==1)
+    if (!user || user.role !== 1)
     {
         return res.json(
-            { success:"false",
-                message: "Unauthorized! No token found." 
+            { success: false,
+                message: "Unauthorized! Admin access required." 
             }
         );
     } 
